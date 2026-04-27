@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Utility Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .card { transition: transform 0.2s, box-shadow 0.2s; }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .tool-section { display: none; }
+        .tool-section.active { display: block; }
+        .active-tab { border-bottom: 3px solid #3b82f6; color: #3b82f6; font-weight: 600; }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-blue-600 cursor-pointer flex items-center" onclick="showSection('home')">
+                <span class="mr-2">⚡</span> Smart Utility Hub
+            </h1>
+            <nav class="hidden md:flex space-x-6">
+                <button onclick="showSection('home')" class="text-slate-600 hover:text-blue-600 font-medium transition">Dashboard</button>
+                <button onclick="scrollToAbout()" class="text-slate-600 hover:text-blue-600 font-medium transition">About</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Dashboard / Grid Home -->
+        <div id="home-section" class="tool-section active">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Welcome back!</h2>
+                <p class="text-slate-500">Boost your productivity with our collection of simple, powerful tools.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Instagram Card -->
+                <div onclick="showSection('instagram')" class="card bg-white p-6 rounded-2xl border border-slate-200 cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" /></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Caption Generator</h3>
+                    <p class="text-slate-500 text-sm">Create engaging Instagram captions using keywords.</p>
+                </div>
+
+                <!-- Letter Counter Card -->
+                <div onclick="showSection('counter')" class="card bg-white p-6 rounded-2xl border border-slate-200 cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" /></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Letter Counter</h3>
+                    <p class="text-slate-500 text-sm">Count characters, words, and spaces instantly.</p>
+                </div>
+
+                <!-- Typing Speed Card -->
+                <div onclick="showSection('typing')" class="card bg-white p-6 rounded-2xl border border-slate-200 cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Typing Speed</h3>
+                    <p class="text-slate-500 text-sm">Test your WPM and accuracy in real-time.</p>
+                </div>
+
+                <!-- Study Planner Card -->
+                <div onclick="showSection('study')" class="card bg-white p-6 rounded-2xl border border-slate-200 cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Study Planner</h3>
+                    <p class="text-slate-500 text-sm">Plan your exam prep with daily hour targets.</p>
+                </div>
+
+                <!-- Eye Strain Card -->
+                <div onclick="showSection('eye')" class="card bg-white p-6 rounded-2xl border border-slate-200 cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Eye Strain Calc</h3>
+                    <p class="text-slate-500 text-sm">Analyze health risks based on your screen time.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tool Sections -->
+        
+        <!-- Instagram Tool -->
+        <div id="instagram-section" class="tool-section">
+            <button onclick="showSection('home')" class="mb-6 text-blue-600 hover:text-blue-800 font-medium flex items-center transition">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg> Back to Dashboard
+            </button>
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                <h2 class="text-2xl font-bold mb-2">Instagram Caption Generator</h2>
+                <p class="text-slate-500 mb-6">Enter a topic or keywords to get started.</p>
+                <div class="space-y-4 max-w-2xl">
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <input id="ig-topic" type="text" placeholder="e.g. Summer Vacation, Coding, Morning Coffee" class="flex-1 p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <button onclick="generateCaptions()" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 hover:shadow-lg transition">Generate</button>
+                    </div>
+                </div>
+                <div id="ig-output" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+
+        <!-- Letter Counter Tool -->
+        <div id="counter-section" class="tool-section">
+            <button onclick="showSection('home')" class="mb-6 text-blue-600 hover:text-blue-800 font-medium flex items-center transition">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg> Back to Dashboard
+            </button>
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                <h2 class="text-2xl font-bold mb-4">Letter Counter</h2>
+                <textarea id="counter-input" oninput="countText()" rows="8" placeholder="Paste your text here..." class="w-full p-6 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none mb-8 transition text-lg"></textarea>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-2xl text-center border border-blue-100">
+                        <p class="text-xs uppercase text-blue-500 font-black tracking-wider mb-1">Characters</p>
+                        <p id="count-chars" class="text-3xl font-bold text-blue-900">0</p>
+                    </div>
+                    <div class="bg-indigo-50 p-6 rounded-2xl text-center border border-indigo-100">
+                        <p class="text-xs uppercase text-indigo-500 font-black tracking-wider mb-1">Words</p>
+                        <p id="count-words" class="text-3xl font-bold text-indigo-900">0</p>
+                    </div>
+                    <div class="bg-purple-50 p-6 rounded-2xl text-center border border-purple-100">
+                        <p class="text-xs uppercase text-purple-500 font-black tracking-wider mb-1">Letters Only</p>
+                        <p id="count-letters" class="text-3xl font-bold text-purple-900">0</p>
+                    </div>
+                    <div class="bg-slate-100 p-6 rounded-2xl text-center border border-slate-200">
+                        <p class="text-xs uppercase text-slate-500 font-black tracking-wider mb-1">Spaces</p>
+                        <p id="count-spaces" class="text-3xl font-bold text-slate-900">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Speed Tool -->
+        <div id="typing-section" class="tool-section">
+            <button onclick="showSection('home')" class="mb-6 text-blue-600 hover:text-blue-800 font-medium flex items-center transition">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg> Back to Dashboard
+            </button>
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold">Typing Speed Tester</h2>
+                        <p class="text-slate-500">How fast can you type?</p>
+                    </div>
+                    <div id="typing-badge" class="px-4 py-1 bg-slate-100 text-slate-500 rounded-full text-sm font-bold uppercase">Ready</div>
+                </div>
+                
+                <div id="typing-target" class="bg-slate-900 text-slate-300 p-6 rounded-2xl mb-6 text-xl leading-relaxed select-none font-mono">
+                    The quick brown fox jumps over the lazy dog. Programming is a creative process done by programmers to instruct a computer on how to do a task. Efficiency and readability are the keys to great software engineering.
+                </div>
+
+                <textarea id="typing-input" oninput="handleTyping()" rows="4" placeholder="Start typing the text above..." class="w-full p-6 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-green-500 outline-none mb-6 transition text-lg"></textarea>
+                
+                <div id="typing-stats" class="grid grid-cols-2 gap-6 opacity-50 transition-opacity">
+                    <div class="bg-green-50 border border-green-200 p-6 rounded-2xl text-center">
+                        <p class="text-xs font-black text-green-600 uppercase tracking-widest mb-1">Words Per Minute</p>
+                        <p id="wpm-display" class="text-4xl font-black text-green-800">0</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 p-6 rounded-2xl text-center">
+                        <p class="text-xs font-black text-blue-600 uppercase tracking-widest mb-1">Accuracy</p>
+                        <p id="accuracy-display" class="text-4xl font-black text-blue-800">0%</p>
+                    </div>
+                </div>
+                <div class="flex justify-center mt-6">
+                    <button onclick="resetTyping()" class="text-slate-400 hover:text-blue-600 font-bold flex items-center transition">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        RESTART TEST
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Planner Tool -->
+        <div id="study-section" class="tool-section">
+            <button onclick="showSection('home')" class="mb-6 text-blue-600 hover:text-blue-800 font-medium flex items-center transition">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg> Back to Dashboard
+            </button>
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                <h2 class="text-2xl font-bold mb-2">Study Time Planner</h2>
+                <p class="text-slate-500 mb-8">Enter your subjects and exam dates to generate a study schedule.</p>
+                
+                <div id="subjects-container" class="space-y-4 mb-8">
+                    <div class="flex flex-col md:flex-row gap-4 subject-row p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <input type="text" placeholder="e.g. Mathematics" class="flex-1 p-3 bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-purple-500 transition">
+                        <div class="flex gap-2 items-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Exam Date:</span>
+                            <input type="date" class="p-3 bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-purple-500 transition">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 items-center">
+                    <button onclick="addSubjectRow()" class="text-purple-600 font-bold px-6 py-3 rounded-xl border-2 border-purple-100 hover:bg-purple-50 transition w-full sm:w-auto">
+                        + ADD SUBJECT
+                    </button>
+                    <button onclick="generateStudyPlan()" class="bg-purple-600 text-white px-10 py-4 rounded-xl font-black hover:bg-purple-700 hover:shadow-xl transition w-full sm:w-auto">
+                        GENERATE PLAN
+                    </button>
+                </div>
+
+                <div id="study-output" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </div>
+
+        <!-- Eye Strain Tool -->
+        <div id="eye-section" class="tool-section">
+            <button onclick="showSection('home')" class="mb-6 text-blue-600 hover:text-blue-800 font-medium flex items-center transition">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg> Back to Dashboard
+            </button>
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                <div class="max-w-2xl">
+                    <h2 class="text-2xl font-bold mb-2 text-slate-900">Eye Strain Risk Calculator</h2>
+                    <p class="text-slate-500 mb-8">Measure the impact of your daily digital usage habits.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-3">Daily Screen Hours</label>
+                            <input id="eye-hours" type="number" value="8" min="0" max="24" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-orange-500 transition text-xl">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-3">Break Frequency (Min)</label>
+                            <input id="eye-breaks" type="number" value="60" min="1" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-orange-500 transition text-xl">
+                        </div>
+                    </div>
+                    
+                    <button onclick="calculateEyeRisk()" class="bg-orange-500 text-white px-12 py-5 rounded-2xl font-black hover:bg-orange-600 hover:shadow-2xl transition shadow-xl transform active:scale-95">
+                        ANALYZE HEALTH RISK
+                    </button>
+                </div>
+
+                <div id="eye-output" class="mt-12 hidden max-w-2xl transform transition-all duration-500">
+                    <div class="p-8 rounded-3xl border-2 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <span id="risk-icon" class="text-4xl mr-4"></span>
+                            <div>
+                                <p class="text-xs font-black uppercase tracking-widest text-slate-400">Your Risk Level</p>
+                                <h3 id="risk-level" class="text-3xl font-black">Low</h3>
+                            </div>
+                        </div>
+                        <div class="h-1 w-full bg-slate-100 rounded-full mb-6 overflow-hidden">
+                            <div id="risk-bar" class="h-full transition-all duration-1000" style="width: 20%"></div>
+                        </div>
+                        <p id="risk-advice" class="text-lg text-slate-600 leading-relaxed italic"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="about" class="mt-20 pt-10 border-t border-slate-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">All-in-One Productivity</h2>
+                    <p class="text-slate-500 text-lg leading-relaxed mb-6">
+                        Smart Utility Hub is designed for modern workers, students, and creators who want to streamline their digital life without installing 50 different apps.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            Privacy first: No data leaves your machine.
+                        </li>
+                        <li class="flex items-center text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            Zero distractions: No ads, just tools.
+                        </li>
+                        <li class="flex items-center text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            Lightning fast performance.
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-blue-600 rounded-3xl p-10 text-white shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-4">Under the hood</h3>
+                    <p class="opacity-80 mb-6 font-mono text-sm">
+                        This application utilizes a Flask Python backend to handle complex date calculations and data processing, while maintaining a reactive Tailwind-powered frontend for immediate user feedback.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="px-4 py-2 bg-blue-500 rounded-lg text-xs font-bold">Python 3.x</div>
+                        <div class="px-4 py-2 bg-blue-500 rounded-lg text-xs font-bold">Flask</div>
+                        <div class="px-4 py-2 bg-blue-500 rounded-lg text-xs font-bold">Tailwind CSS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-100 py-12 mt-20">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-slate-400 font-medium">&copy; 2024 Smart Utility Hub. Minimalist Productivity Platform.</p>
+        </div>
+    </footer>
+
+    <script>
+        // NAVIGATION LOGIC
+        function showSection(sectionId) {
+            document.querySelectorAll('.tool-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId + '-section').classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function scrollToAbout() {
+            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 1. INSTAGRAM GENERATOR (MOCKED LOCAL LOGIC)
+        function generateCaptions() {
+            const topic = document.getElementById('ig-topic').value || 'Life';
+            const out = document.getElementById('ig-output');
+            out.innerHTML = '<div class="col-span-full text-center py-10 text-slate-400 animate-pulse">✨ Analyzing vibes and generating creative ideas...</div>';
+
+            setTimeout(() => {
+                const templates = [
+                    `Chasing dreams and ${topic} vibes. ✨`,
+                    `Manifesting the best version of myself with a side of ${topic}. 🌿`,
+                    `Life is better when you're focused on ${topic}. 🚀`,
+                    `Nothing but good times and ${topic}. 📸`,
+                    `Current mood: ${topic}. Don't disturb. ☕`,
+                    `POV: You're absolutely crushing it in ${topic}. 💎`,
+                    `In a ${topic} state of mind. 🌊`,
+                    `Keep calm and focus on ${topic}. 🧘‍♂️`,
+                    `Just another day being obsessed with ${topic}. ❤️`,
+                    `Work hard, ${topic} harder. 🥂`
+                ];
+                
+                out.innerHTML = templates.map(cap => `
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 flex justify-between items-center group hover:bg-white hover:shadow-md transition cursor-default">
+                        <p class="italic text-slate-700 pr-4">"${cap}"</p>
+                        <button onclick="copyText(this)" data-text="${cap}" class="text-[10px] font-black tracking-widest bg-blue-50 text-blue-600 px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap">COPY</button>
+                    </div>
+                `).join('');
+            }, 800);
+        }
+
+        function copyText(btn) {
+            const text = btn.getAttribute('data-text');
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const original = btn.innerText;
+            btn.innerText = 'COPIED!';
+            btn.classList.add('bg-green-600', 'text-white');
+            btn.classList.remove('bg-blue-50', 'text-blue-600');
+
+            setTimeout(() => {
+                btn.innerText = original;
+                btn.classList.remove('bg-green-600', 'text-white');
+                btn.classList.add('bg-blue-50', 'text-blue-600');
+            }, 2000);
+        }
+
+        // 2. LETTER COUNTER
+        function countText() {
+            const text = document.getElementById('counter-input').value;
+            document.getElementById('count-chars').innerText = text.length;
+            document.getElementById('count-words').innerText = text.trim() ? text.trim().split(/\s+/).length : 0;
+            document.getElementById('count-letters').innerText = text.replace(/[^a-zA-Z]/g, '').length;
+            document.getElementById('count-spaces').innerText = (text.match(/ /g) || []).length;
+        }
+
+        // 3. TYPING SPEED
+        let startTime, timerActive = false;
+        const targetText = document.getElementById('typing-target').innerText.trim();
+
+        function handleTyping() {
+            const input = document.getElementById('typing-input').value;
+            const badge = document.getElementById('typing-badge');
+            const stats = document.getElementById('typing-stats');
+
+            if (!timerActive && input.length > 0) {
+                startTime = new Date();
+                timerActive = true;
+                stats.classList.remove('opacity-50');
+                badge.innerText = "Typing...";
+                badge.className = "px-4 py-1 bg-green-100 text-green-600 rounded-full text-sm font-bold uppercase";
+            }
+
+            if (timerActive) {
+                const now = new Date();
+                const seconds = (now - startTime) / 1000;
+                const minutes = seconds / 60;
+                const words = input.trim().split(/\s+/).length;
+                const wpm = Math.round(words / minutes);
+                
+                // Simple Accuracy
+                let errors = 0;
+                for (let i = 0; i < input.length; i++) {
+                    if (input[i] !== targetText[i]) errors++;
+                }
+                const accuracy = Math.max(0, Math.round(((input.length - errors) / input.length) * 100));
+
+                document.getElementById('wpm-display').innerText = isFinite(wpm) ? wpm : 0;
+                document.getElementById('accuracy-display').innerText = (accuracy || 0) + '%';
+                
+                if (input.trim() === targetText) {
+                    timerActive = false;
+                    badge.innerText = "Finished!";
+                    badge.className = "px-4 py-1 bg-blue-600 text-white rounded-full text-sm font-bold uppercase animate-bounce";
+                }
+            }
+        }
+
+        function resetTyping() {
+            const inputField = document.getElementById('typing-input');
+            inputField.value = '';
+            document.getElementById('typing-stats').classList.add('opacity-50');
+            const badge = document.getElementById('typing-badge');
+            badge.innerText = "Ready";
+            badge.className = "px-4 py-1 bg-slate-100 text-slate-500 rounded-full text-sm font-bold uppercase";
+            document.getElementById('wpm-display').innerText = '0';
+            document.getElementById('accuracy-display').innerText = '0%';
+            timerActive = false;
+            inputField.focus();
+        }
+
+        // 4. STUDY PLANNER (LOCAL IMPLEMENTATION OF PYTHON LOGIC)
+        function addSubjectRow() {
+            const div = document.createElement('div');
+            div.className = 'flex flex-col md:flex-row gap-4 subject-row p-4 bg-slate-50 rounded-2xl border border-slate-100';
+            div.innerHTML = `
+                <input type="text" placeholder="e.g. Science" class="flex-1 p-3 bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-purple-500 transition">
+                <div class="flex gap-2 items-center">
+                    <span class="text-xs font-bold text-slate-400 uppercase">Exam Date:</span>
+                    <input type="date" class="p-3 bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-purple-500 transition">
+                </div>
+            `;
+            document.getElementById('subjects-container').appendChild(div);
+        }
+
+        function generateStudyPlan() {
+            const rows = document.querySelectorAll('.subject-row');
+            const out = document.getElementById('study-output');
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            
+            const results = [];
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                const name = inputs[0].value;
+                const dateStr = inputs[1].value;
+
+                if(name && dateStr) {
+                    const examDate = new Date(dateStr);
+                    const diffTime = examDate - today;
+                    const daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    
+                    let rec;
+                    if (daysLeft < 0) {
+                        rec = "Exam has already passed.";
+                    } else if (daysLeft === 0) {
+                        rec = "Today is the day! Good luck!";
+                    } else {
+                        // Logic mirrored from Python backend: round(15 / daysLeft)
+                        const hours = Math.round((15 / Math.max(daysLeft, 1)) * 10) / 10;
+                        const minH = Math.max(hours, 1.0);
+                        const maxH = Math.max(hours + 1, 2.0);
+                        rec = `${minH} - ${maxH} hours daily`;
+                    }
+                    
+                    results.push({ name, daysLeft, rec });
+                }
+            });
+
+            if(results.length === 0) return;
+
+            out.innerHTML = results.map(res => `
+                <div class="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="font-black text-slate-800 text-lg uppercase tracking-tight">${res.name}</h4>
+                        <span class="text-[10px] font-black bg-purple-100 text-purple-700 px-3 py-1 rounded-full uppercase">
+                            ${res.daysLeft > 0 ? res.daysLeft + ' Days Left' : (res.daysLeft === 0 ? 'Today' : 'Expired')}
+                        </span>
+                    </div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Recommended Study</p>
+                    <p class="text-xl font-black text-purple-600 leading-none">${res.rec}</p>
+                </div>
+            `).join('');
+            
+            out.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // 5. EYE STRAIN (LOCAL IMPLEMENTATION OF PYTHON LOGIC)
+        function calculateEyeRisk() {
+            const hours = parseFloat(document.getElementById('eye-hours').value) || 0;
+            const breaks = parseFloat(document.getElementById('eye-breaks').value) || 0;
+
+            let score = 0;
+            if (hours > 8) score += 3;
+            else if (hours > 5) score += 2;
+            else score += 1;
+
+            if (breaks > 90) score += 3;
+            else if (breaks > 40) score += 1;
+            else score += 0;
+
+            let level, advice, icon, color, barWidth;
+            if (score >= 5) {
+                level = "High";
+                advice = "Critical risk! Follow the 20-20-20 rule: every 20 minutes, look at something 20 feet away for 20 seconds. Consider blue light filters and lowering screen brightness.";
+                icon = "⚠️";
+                color = "border-red-200 bg-red-50 text-red-900";
+                barWidth = "95%";
+            } else if (score >= 3) {
+                level = "Medium";
+                advice = "Moderate risk. Try to increase break frequency and ensure your monitor is at arm's length. Practice blinking exercises often.";
+                icon = "👀";
+                color = "border-orange-200 bg-orange-50 text-orange-900";
+                barWidth = "50%";
+            } else {
+                level = "Low";
+                advice = "Good habits! Keep maintaining regular breaks and staying hydrated. Your eyes will thank you for the consistency.";
+                icon = "✅";
+                color = "border-green-200 bg-green-50 text-green-900";
+                barWidth = "15%";
+            }
+
+            const out = document.getElementById('eye-output');
+            const levelEl = document.getElementById('risk-level');
+            const adviceEl = document.getElementById('risk-advice');
+            const iconEl = document.getElementById('risk-icon');
+            const barEl = document.getElementById('risk-bar');
+            
+            out.classList.remove('hidden');
+            out.firstElementChild.className = `p-8 rounded-3xl border-2 shadow-sm ${color}`;
+            levelEl.innerText = level;
+            adviceEl.innerText = advice;
+            iconEl.innerText = icon;
+            barEl.style.width = barWidth;
+            
+            if (level === "High") barEl.className = "h-full bg-red-500 transition-all duration-1000";
+            else if (level === "Medium") barEl.className = "h-full bg-orange-400 transition-all duration-1000";
+            else barEl.className = "h-full bg-green-500 transition-all duration-1000";
+
+            out.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+    </script>
+</body>
+</html>

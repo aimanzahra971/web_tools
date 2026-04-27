@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Speedometer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0e1117;
+            color: #fafafa;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .glass-card {
+            background: rgba(30, 33, 48, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+        }
+        input[type=range] {
+            accent-color: #ff4b4b;
+        }
+        /* Style for numbers to remove spinners in some browsers */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .gauge-container {
+            position: relative;
+            width: 300px;
+            height: 150px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .gauge-body {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #3498db 0deg 90deg,     /* Underweight */
+                #2ecc71 90deg 150deg,   /* Normal */
+                #f1c40f 150deg 180deg,  /* Overweight */
+                #e74c3c 180deg 240deg   /* Obese */
+            );
+            transform: rotate(-120deg);
+            mask: radial-gradient(circle, transparent 65%, black 66%);
+            -webkit-mask: radial-gradient(circle, transparent 65%, black 66%);
+        }
+        .gauge-needle {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            height: 120px;
+            background: #fff;
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(-90deg);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 4px;
+            z-index: 10;
+        }
+        .needle-base {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 11;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-4xl w-full glass-card p-8 shadow-2xl">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-red-500 to-orange-400">
+                ⚖️ BMI Calculator
+            </h1>
+            <p class="text-gray-400 mt-2">Professional Grade Body Mass Index Analytics</p>
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+            <!-- Input Section -->
+            <div class="space-y-8">
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-4 uppercase tracking-wider">Gender</label>
+                    <div class="flex gap-4">
+                        <button onclick="setGender('Male')" id="btn-male" class="flex-1 py-3 px-4 rounded-xl border border-gray-600 bg-gray-800 hover:bg-gray-700 transition border-red-500">Male</button>
+                        <button onclick="setGender('Female')" id="btn-female" class="flex-1 py-3 px-4 rounded-xl border border-gray-600 bg-gray-800 hover:bg-gray-700 transition">Female</button>
+                    </div>
+                </div>
+
+                <!-- Weight Input -->
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <label class="text-sm font-medium text-gray-400 uppercase tracking-wider">Weight (kg)</label>
+                        <input type="number" id="weight-num" value="70" min="20" max="200" step="0.5" 
+                               class="w-20 bg-gray-800 border border-gray-600 rounded-lg text-center text-red-400 font-bold focus:outline-none focus:border-red-500 py-1">
+                    </div>
+                    <input type="range" id="weight-slider" min="20" max="200" step="0.5" value="70" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                </div>
+
+                <!-- Height Input -->
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <label class="text-sm font-medium text-gray-400 uppercase tracking-wider">Height (feet)</label>
+                        <input type="number" id="height-num" value="5.5" min="1" max="8" step="0.1" 
+                               class="w-20 bg-gray-800 border border-gray-600 rounded-lg text-center text-red-400 font-bold focus:outline-none focus:border-red-500 py-1">
+                    </div>
+                    <input type="range" id="height-slider" min="1" max="8" step="0.1" value="5.5" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2 uppercase tracking-wider">Age</label>
+                    <input type="number" id="age-input" value="25" min="1" max="120" class="w-full bg-gray-800 border border-gray-600 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+            </div>
+
+            <!-- Display Section -->
+            <div class="flex flex-col items-center justify-center space-y-8">
+                <div class="gauge-container mt-4">
+                    <div class="gauge-body"></div>
+                    <div id="needle" class="gauge-needle"></div>
+                    <div class="needle-base"></div>
+                </div>
+
+                <div class="text-center">
+                    <div class="text-6xl font-black mb-2" id="bmi-display">25.0</div>
+                    <div class="text-xl font-medium px-4 py-1 rounded-full inline-block" id="category-badge">Normal</div>
+                </div>
+
+                <div id="recommendation" class="w-full p-6 rounded-2xl border-l-4 transition-all duration-500">
+                    <h3 class="font-bold text-lg mb-2">Health Recommendation</h3>
+                    <p id="advice-text" class="text-gray-200"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const weightSlider = document.getElementById('weight-slider');
+        const weightNum = document.getElementById('weight-num');
+        const heightSlider = document.getElementById('height-slider');
+        const heightNum = document.getElementById('height-num');
+        
+        const bmiDisplay = document.getElementById('bmi-display');
+        const categoryBadge = document.getElementById('category-badge');
+        const recommendation = document.getElementById('recommendation');
+        const adviceText = document.getElementById('advice-text');
+        const needle = document.getElementById('needle');
+
+        function setGender(gender) {
+            document.getElementById('btn-male').style.borderColor = gender === 'Male' ? '#ef4444' : '#4b5563';
+            document.getElementById('btn-female').style.borderColor = gender === 'Female' ? '#ef4444' : '#4b5563';
+        }
+
+        // Synchronize Slider -> Input
+        weightSlider.addEventListener('input', (e) => {
+            weightNum.value = e.target.value;
+            calculateBMI();
+        });
+        heightSlider.addEventListener('input', (e) => {
+            heightNum.value = e.target.value;
+            calculateBMI();
+        });
+
+        // Synchronize Input -> Slider
+        weightNum.addEventListener('input', (e) => {
+            weightSlider.value = e.target.value;
+            calculateBMI();
+        });
+        heightNum.addEventListener('input', (e) => {
+            heightSlider.value = e.target.value;
+            calculateBMI();
+        });
+
+        function calculateBMI() {
+            const weight = parseFloat(weightNum.value) || 0;
+            const heightFt = parseFloat(heightNum.value) || 0;
+
+            if (heightFt <= 0) {
+                bmiDisplay.textContent = "0.0";
+                return;
+            }
+
+            // Convert feet to meters
+            const heightM = heightFt * 0.3048;
+            const bmi = weight / (heightM * heightM);
+            
+            const roundedBMI = bmi.toFixed(1);
+            bmiDisplay.textContent = roundedBMI;
+
+            updateVisuals(bmi);
+        }
+
+        function updateVisuals(bmi) {
+            let category = "";
+            let color = "";
+            let advice = "";
+            let rotation = -90; 
+
+            // Map BMI (range ~10 to 40) to rotation (-90 to 90)
+            const minBmi = 10;
+            const maxBmi = 40;
+            const percentage = Math.min(Math.max((bmi - minBmi) / (maxBmi - minBmi), 0), 1);
+            rotation = -90 + (percentage * 180);
+            
+            needle.style.transform = `translateX(-50%) rotate(${rotation}deg)`;
+
+            if (bmi < 18.5) {
+                category = "Underweight";
+                color = "#3498db";
+                advice = "🍎 Focus on nutrient-dense foods and strength training to build healthy muscle mass.";
+            } else if (bmi < 25) {
+                category = "Normal";
+                color = "#2ecc71";
+                advice = "🌟 Great job! You are in the healthy range. Maintain your balanced diet and regular exercise.";
+            } else if (bmi < 30) {
+                category = "Overweight";
+                color = "#f1c40f";
+                advice = "🏃 Consider increasing cardio activities and monitoring calorie intake to reach an ideal weight.";
+            } else {
+                category = "Obese";
+                color = "#e74c3c";
+                advice = "🩺 It's recommended to consult a health professional to create a sustainable nutrition and activity plan.";
+            }
+
+            categoryBadge.textContent = category;
+            categoryBadge.style.backgroundColor = color + "44";
+            categoryBadge.style.color = color;
+            
+            recommendation.style.backgroundColor = color + "15";
+            recommendation.style.borderColor = color;
+            adviceText.textContent = advice;
+        }
+
+        // Initial call
+        setGender('Male');
+        calculateBMI();
+    </script>
+</body>
+</html>
